@@ -12,12 +12,15 @@ function App() {
   const [dadosOriginais, setDadosOriginais] = useState([])
   const [resultados, setResultados] = useState([])
   const [nome, setNome] = useState("")
+  const [buscando, setBuscando] = useState(false)
+  const [erroBusca, setErroBusca] = useState(false)
   const [listaIdChute, setListaIdChute] = useState([])
   const [idHeroiHoje, setIdHeroiHoje] = useState(null)
   const [erroCarregamento, setErroCarregamento] = useState(false)
 
   function mudaNome(e) {
     setNome(e.target.value)
+    setBuscando(e.target.value != "")
   }
 
   function tentativa(personagem) {
@@ -45,18 +48,23 @@ function App() {
 
     const controlador = new AbortController()
     const espera = setTimeout(() => {
-      fetch(API + "?name=" + encodeURIComponent(nome), { signal: controlador.signal })
+       fetch(API + "?name=" + encodeURIComponent(nome), { signal: controlador.signal })
         .then(response => response.json())
         .then(data => {
           if (Array.isArray(data)) {
             setResultados(data)
+            setErroBusca(false)
           } else {
             setResultados([])
+            setErroBusca(true)
           }
+          setBuscando(false)
         })
         .catch((erro) => {
           if (erro.name != "AbortError") {
             setResultados([])
+            setErroBusca(true)
+            setBuscando(false)
           }
         })
     }, ATRASO_BUSCA)
@@ -135,7 +143,7 @@ function App() {
       <h1>HeroDle</h1>
       <h2>Teste seus conhecimentos</h2>
       <p>Tentativas: {listaIdChute.length}/{MAX_TENTATIVAS}</p>
-      <Busca mudaNome={mudaNome} dados={dados} nome={nome} mostrarLista={!!dados.length} tentativa={tentativa}></Busca> <br />
+      <Busca mudaNome={mudaNome} dados={dados} nome={nome} mostrarLista={!!dados.length} tentativa={tentativa} buscando={buscando} erroBusca={erroBusca}></Busca> <br />
       <ListaChute listaChute={listaIdChute} dados={dadosOriginais} heroiHoje={heroiHoje}></ListaChute>
     </>
   )

@@ -32,7 +32,7 @@ function Busca(props) {
     }
 
     const temResultado = props.dados && props.dados.length > 0
-    const semResultado = props.nome && props.dados && props.dados.length == 0
+    const semResultado = props.nome && !props.buscando && !props.erroBusca && props.dados && props.dados.length == 0
 
     return (
         <div className="busca-container">
@@ -46,6 +46,9 @@ function Busca(props) {
                 onKeyDown={teclar}
                 className="busca-input"
             />
+            {aberto && props.nome && props.erroBusca && (
+                <p className="busca-sem-resultado">Erro ao buscar heróis. Tente novamente.</p>
+            )}
             {aberto && temResultado && (
                 <ul className="busca-lista">
                     {props.dados.map((personagem) => (
