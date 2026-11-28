@@ -2,21 +2,27 @@ const express = require("express")
 const router = express.Router()
 const db = require("../db")
 
-router.get("/", async(req, res) => {    
+router.get("/", async(req, res) => {
     try {
-        const { name } = req.query
+        const name = String(req.query.name || "")
         let r;
-        if(name){
-            r = await db.query("SELECT * FROM herois WHERE nome ILIKE $1", [`%${name}%`])
+        if(name.length > 0){
+            let termo = ""
+            for(let i = 0; i < name.length; i++){
+                if(name[i] == "\\" || name[i] == "%" || name[i] == "_"){
+                    termo = termo + "\\"
+                }
+                termo = termo + name[i]
+            }
+            r = await db.query(
+                "SELECT * FROM herois WHERE unaccent(nome) ILIKE unaccent($1) ORDER BY CASE WHEN unaccent(nome) ILIKE unaccent($2) THEN 0 ELSE 1 END, nome",
+                [`%${termo}%`, `${termo}%`])
         } else{
-            r = await db.query("SELECT * FROM herois")
-        }
-        if(!r.rowCount){
-            throw new Error("Nenhum heroí encontrado")
+            r = await db.query("SELECT * FROM herois ORDER BY nome")
         }
         return res.status(200).json(r.rows)
     } catch (error) {
-        return res.status(404).json({msg: `${error}`, codigo: 0})
+        return res.status(500).json({msg: `${error}`, codigo: 0})
     }
 })
 

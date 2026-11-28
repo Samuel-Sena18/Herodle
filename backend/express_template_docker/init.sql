@@ -1,4 +1,6 @@
 -- Preencha com o SQL de inicialização do 
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
 CREATE TABLE herois(
     id SERIAL PRIMARY KEY,
     nome VARCHAR(80),
