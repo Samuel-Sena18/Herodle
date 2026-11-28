@@ -5,15 +5,15 @@ import ListaChute from './components/ListaChute'
 import Vitoria from './components/Vitoria'
 
 const MAX_TENTATIVAS = 6
+const ATRASO_BUSCA = 300
+const API = "http://localhost:3000/personagens"
 
 function App() {
   const [dadosOriginais, setDadosOriginais] = useState([])
-  const [dados, setDados] = useState([])
+  const [resultados, setResultados] = useState([])
   const [nome, setNome] = useState("")
-  const [chute, setChute] = useState([])
   const [listaIdChute, setListaIdChute] = useState([])
   const [idHeroiHoje, setIdHeroiHoje] = useState(null)
-  const [heroiHoje, setHeroiHoje] = useState([])
   const [acertou, setAcertou] = useState(false)
   const [erroCarregamento, setErroCarregamento] = useState(false)
 
@@ -22,46 +22,79 @@ function App() {
   }
 
   function tentativa(personagem) {
-    chute.push(personagem)
     setListaIdChute([...listaIdChute, personagem.id])
   }
 
   useEffect(() => {
-    fetch("http://localhost:3000/personagens/heroi_hoje")
+    fetch(API + "/heroi_hoje")
       .then(response => response.json())
       .then(data => setIdHeroiHoje(data.id))
       .catch(() => setErroCarregamento(true))
 
-    fetch("http://localhost:3000/personagens")
+    fetch(API)
       .then(response => response.json())
       .then(data => setDadosOriginais(data))
       .catch(() => setErroCarregamento(true))
   }, [])
 
+  // Busca no servidor só quando o jogador digita algo:
+  // espera ele parar de digitar e cancela a requisição anterior
   useEffect(() => {
-    let url = "http://localhost:3000/personagens"
-    if (nome) {
-      url = url + "?name=" + nome
+    if (!nome) {
+      return
     }
-    fetch(url)
-      .then(response => response.json())
-      .then(data => {
-        if (Array.isArray(data)) {
-          setDados(data.filter(manter => !listaIdChute.includes(manter.id)))
-        } else {
-          setDados([])
-        }
-      })
-      .catch(() => setDados([]))
-  }, [nome, listaIdChute])
 
-  useEffect(() => {
-    for (let i = 0; i < dados.length; i++) {
-      if (dados[i].id == idHeroiHoje) {
-        setHeroiHoje(dados[i])
+    const controlador = new AbortController()
+    const espera = setTimeout(() => {
+      fetch(API + "?name=" + encodeURIComponent(nome), { signal: controlador.signal })
+        .then(response => response.json())
+        .then(data => {
+          if (Array.isArray(data)) {
+            setResultados(data)
+          } else {
+            setResultados([])
+          }
+        })
+        .catch((erro) => {
+          if (erro.name != "AbortError") {
+            setResultados([])
+          }
+        })
+    }, ATRASO_BUSCA)
+
+    return () => {
+      clearTimeout(espera)
+      controlador.abort()
+    }
+  }, [nome])
+
+  // sem texto na busca, mostra todos os heróis; com texto, mostra o resultado do servidor
+  let base = dadosOriginais
+  if (nome) {
+    base = resultados
+  }
+
+  // tira da lista os heróis que já foram chutados
+  const dados = []
+  for (let i = 0; i < base.length; i++) {
+    let jaChutado = false
+    for (let j = 0; j < listaIdChute.length; j++) {
+      if (listaIdChute[j] == base[i].id) {
+        jaChutado = true
       }
     }
-  }, [dados, idHeroiHoje])
+    if (!jaChutado) {
+      dados.push(base[i])
+    }
+  }
+
+  // o herói do dia vem sempre da lista completa, nunca da lista filtrada pela busca
+  let heroiHoje = {}
+  for (let i = 0; i < dadosOriginais.length; i++) {
+    if (dadosOriginais[i].id == idHeroiHoje) {
+      heroiHoje = dadosOriginais[i]
+    }
+  }
 
   const perdeu = !acertou && listaIdChute.length >= MAX_TENTATIVAS
 
