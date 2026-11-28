@@ -14,7 +14,6 @@ function App() {
   const [nome, setNome] = useState("")
   const [listaIdChute, setListaIdChute] = useState([])
   const [idHeroiHoje, setIdHeroiHoje] = useState(null)
-  const [acertou, setAcertou] = useState(false)
   const [erroCarregamento, setErroCarregamento] = useState(false)
 
   function mudaNome(e) {
@@ -96,6 +95,12 @@ function App() {
     }
   }
 
+  let acertou = false
+  for (let i = 0; i < listaIdChute.length; i++) {
+    if (idHeroiHoje != null && listaIdChute[i] == idHeroiHoje) {
+      acertou = true
+    }
+  }
   const perdeu = !acertou && listaIdChute.length >= MAX_TENTATIVAS
 
   if (erroCarregamento) {
@@ -131,7 +136,7 @@ function App() {
       <h2>Teste seus conhecimentos</h2>
       <p>Tentativas: {listaIdChute.length}/{MAX_TENTATIVAS}</p>
       <Busca mudaNome={mudaNome} dados={dados} nome={nome} mostrarLista={!!dados.length} tentativa={tentativa}></Busca> <br />
-      <ListaChute listaChute={listaIdChute} dados={dadosOriginais} heroiHoje={heroiHoje} setAcertou={setAcertou}></ListaChute>
+      <ListaChute listaChute={listaIdChute} dados={dadosOriginais} heroiHoje={heroiHoje}></ListaChute>
     </>
   )
 }

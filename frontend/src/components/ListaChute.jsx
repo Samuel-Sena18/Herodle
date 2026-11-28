@@ -17,9 +17,6 @@ function ListaChute(props) {
         }
 
         if (jaChutado) {
-            if(personagem.id == props.heroiHoje.id){
-                props.setAcertou(true)
-            }
 
             let classeNome = "erro"
             if (personagem.nome == props.heroiHoje.nome) {
