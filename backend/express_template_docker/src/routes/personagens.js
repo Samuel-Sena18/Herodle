@@ -28,12 +28,12 @@ router.get("/", async(req, res) => {
 
 router.post("/", async(req, res) => {
     try {
-        const { nome, universo, equipe, ano_aparicao, alinhamento, genero, qtd_filme} = req.body || {}
-        if(!nome || !universo || !equipe || !ano_aparicao || !alinhamento || !genero){
+        const { nome, universo, equipe_atual, especie, genero, ano_aparicao } = req.body || {}
+        if(!nome || !universo || !equipe_atual || !especie || !genero || !ano_aparicao){
             throw new Error("Parâmetros incompletos")
         }
-        const r = await db.query("INSERT INTO herois(nome, universo,equipe, ano_aparicao, alinhamento, genero, qtd_filme) VALUES($1, $2, $3, $4, $5, $6, $7) RETURNING *", 
-            [nome, universo, equipe, ano_aparicao, alinhamento, genero, qtd_filme])
+        const r = await db.query("INSERT INTO herois(nome, universo, equipe_atual, especie, genero, ano_aparicao) VALUES($1, $2, $3, $4, $5, $6) RETURNING *",
+            [nome, universo, equipe_atual, especie, genero, ano_aparicao])
         if(!r.rowCount){
             throw new Error("Erro ao adicionar heroi");
         }
@@ -57,19 +57,17 @@ router.get("/heroi_hoje", async(req, res) => {
 
 router.post("/heroi_hoje", async(req, res) => {
     try {
-        const r3 = await db.query("DELETE FROM heroi_hoje RETURNING *")
-        if(!r3.rowCount){
-            throw new Error("Erro ao deletar heroí de ontem")
-        }
         const { id } = req.body || {}
         if(!id){
             throw new Error("Parâmetros incompletos")
         }
-        const r2 = await db.query("INSERT INTO heroi_hoje(id) VALUES($1) RETURNING *", [id])
-        if(!r2.rowCount){
-            throw new Error("Erro ao adicionar heroí de hoje")
-        }
-        return res.status(201).json(r2.rows)
+        // valida o id antes de apagar e troca o herói numa transação,
+        // assim nunca ficamos sem herói do dia se algo der errado
+        const r = await db.transaction(async (conexao) => {
+            await conexao.query("DELETE FROM heroi_hoje")
+            return conexao.query("INSERT INTO heroi_hoje(id) VALUES($1) RETURNING *", [id])
+        })
+        return res.status(201).json(r.rows)
     } catch (error) {
         return res.status(400).json({msg: `${error}`, codigo: 0})
     }
