@@ -71,8 +71,18 @@ function ListaChute(props) {
         }
     }
 
-    return (
+     return (
         <>
+            {chutados.length > 0 && (
+                <div className="chute cabecalho">
+                    <span>Nome</span>
+                    <span>Universo</span>
+                    <span>Equipe</span>
+                    <span>Espécie</span>
+                    <span>Gênero</span>
+                    <span>Ano</span>
+                </div>
+            )}
             {chutados}
         </>
     )

@@ -119,3 +119,10 @@ h1, h2{
   margin-right: 6px;
   vertical-align: middle;
 }
+
+.cabecalho span {
+    width: 130px;
+    text-align: center;
+    color: aliceblue;
+    font-weight: bold;
+}
