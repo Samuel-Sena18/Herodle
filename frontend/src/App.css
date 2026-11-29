@@ -97,3 +97,25 @@ h1, h2{
   color: #7a1f1f;
   font-size: 14px;
 }
+
+.como-jogar {
+  background-color: #e8dcc4;
+  border: 2px solid #7a1f1f;
+  border-radius: 6px;
+  padding: 12px 16px;
+  max-width: 360px;
+}
+
+.como-jogar ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.legenda {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: middle;
+}

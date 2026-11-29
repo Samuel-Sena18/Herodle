@@ -3,6 +3,7 @@ import './App.css'
 import Busca from './components/Busca'
 import ListaChute from './components/ListaChute'
 import Vitoria from './components/Vitoria'
+import ComoJogar from './components/ComoJogar'
 
 const MAX_TENTATIVAS = 6
 const ATRASO_BUSCA = 300
@@ -142,6 +143,7 @@ function App() {
     <>
       <h1>HeroDle</h1>
       <h2>Teste seus conhecimentos</h2>
+      <ComoJogar></ComoJogar>
       <p>Tentativas: {listaIdChute.length}/{MAX_TENTATIVAS}</p>
       <Busca mudaNome={mudaNome} dados={dados} nome={nome} mostrarLista={!!dados.length} tentativa={tentativa} buscando={buscando} erroBusca={erroBusca}></Busca> <br />
       <ListaChute listaChute={listaIdChute} dados={dadosOriginais} heroiHoje={heroiHoje}></ListaChute>
