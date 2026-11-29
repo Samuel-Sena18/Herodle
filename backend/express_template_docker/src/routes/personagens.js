@@ -61,8 +61,6 @@ router.post("/heroi_hoje", async(req, res) => {
         if(!id){
             throw new Error("Parâmetros incompletos")
         }
-        // valida o id antes de apagar e troca o herói numa transação,
-        // assim nunca ficamos sem herói do dia se algo der errado
         const r = await db.transaction(async (conexao) => {
             await conexao.query("DELETE FROM heroi_hoje")
             return conexao.query("INSERT INTO heroi_hoje(id) VALUES($1) RETURNING *", [id])

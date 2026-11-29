@@ -26,7 +26,6 @@ async function sortearNovoHeroi() {
 }
 
 function iniciarRotacaoDiaria() {
-  // Todo dia à meia-noite (horário do container)
   cron.schedule("0 0 * * *", sortearNovoHeroi)
 }
 

@@ -4,6 +4,7 @@ import Busca from './components/Busca'
 import ListaChute from './components/ListaChute'
 import Vitoria from './components/Vitoria'
 import ComoJogar from './components/ComoJogar'
+import Derrota from './components/Derrota'
 
 const MAX_TENTATIVAS = 6
 const ATRASO_BUSCA = 300
@@ -40,8 +41,6 @@ function App() {
       .catch(() => setErroCarregamento(true))
   }, [])
 
-  // Busca no servidor só quando o jogador digita algo:
-  // espera ele parar de digitar e cancela a requisição anterior
   useEffect(() => {
     if (!nome) {
       return
@@ -76,13 +75,11 @@ function App() {
     }
   }, [nome])
 
-  // sem texto na busca, mostra todos os heróis; com texto, mostra o resultado do servidor
   let base = dadosOriginais
   if (nome) {
     base = resultados
   }
 
-  // tira da lista os heróis que já foram chutados
   const dados = []
   for (let i = 0; i < base.length; i++) {
     let jaChutado = false
@@ -96,7 +93,6 @@ function App() {
     }
   }
 
-  // o herói do dia vem sempre da lista completa, nunca da lista filtrada pela busca
   let heroiHoje = {}
   for (let i = 0; i < dadosOriginais.length; i++) {
     if (dadosOriginais[i].id == idHeroiHoje) {
@@ -132,9 +128,7 @@ function App() {
   if (perdeu) {
     return (
       <>
-        <h1>HeroDle</h1>
-        <h2>Não foi dessa vez 😔</h2>
-        <p>O herói de hoje era: <strong>{heroiHoje.nome}</strong></p>
+        <Derrota heroi={heroiHoje} tentativas={listaIdChute.length} maxTentativas={MAX_TENTATIVAS}></Derrota>
       </>
     )
   }

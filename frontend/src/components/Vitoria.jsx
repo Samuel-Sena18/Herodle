@@ -1,20 +1,8 @@
-function gerarResumo(tentativas, maxTentativas) {
-    const linhas = []
-    for (let i = 0; i < maxTentativas; i++) {
-        if (i < tentativas - 1) {
-            linhas.push("🟥")
-        } else if (i === tentativas - 1) {
-            linhas.push("🟩")
-        } else {
-            linhas.push("⬜")
-        }
-    }
-    return `HeroDle ${tentativas}/${maxTentativas}\n${linhas.join("")}`
-}
+import { gerarResumo } from '../utils/resumo'
 
 function Vitoria({ tentativas, maxTentativas }) {
     function copiarResultado() {
-        const resumo = gerarResumo(tentativas, maxTentativas)
+        const resumo = gerarResumo(tentativas, maxTentativas, true)
         navigator.clipboard.writeText(resumo)
     }
 
