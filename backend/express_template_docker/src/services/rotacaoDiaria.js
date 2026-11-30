@@ -12,6 +12,10 @@ async function sortearNovoHeroi() {
       candidatos = candidatos.filter(h => h.id !== idAtual)
     }
 
+    if (candidatos.length == 0) {
+      throw new Error("Nenhum herói disponível para sorteio")
+    }
+
     const sorteado = candidatos[Math.floor(Math.random() * candidatos.length)]
 
     await db.transaction(async (conexao) => {
@@ -25,8 +29,20 @@ async function sortearNovoHeroi() {
   }
 }
 
+async function garantirHeroiHoje() {
+  try {
+    const atual = await db.query("SELECT id FROM heroi_hoje")
+    if (atual.rows.length == 0) {
+      await sortearNovoHeroi()
+    }
+  } catch (error) {
+    console.error("[rotacaoDiaria] Erro ao verificar herói do dia:", error)
+  }
+}
+
 function iniciarRotacaoDiaria() {
-  cron.schedule("0 0 * * *", sortearNovoHeroi)
+  garantirHeroiHoje()
+  cron.schedule("0 0 * * *", sortearNovoHeroi, { timezone: "America/Sao_Paulo" })
 }
 
 module.exports = { iniciarRotacaoDiaria, sortearNovoHeroi }
