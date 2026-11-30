@@ -1,38 +1,102 @@
-html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    width: 100%;
-    background-image: url("./imgs/imagem-destaque-melhores-equipes-de-super-herois.jpg");
-}
-
+/* ---------- Layout geral ---------- */
 #root {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding: 20px;
-    box-sizing: border-box;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 16px 56px;
+  gap: 18px;
+  text-align: center;
 }
 
-h1, h2{
-  color: aliceblue;
+h1, h2, h3 {
+  margin: 0;
+  color: var(--cor-texto);
 }
 
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--cor-ouro), var(--cor-destaque));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+h2 {
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+}
+
+p {
+  margin: 0;
+  color: var(--cor-texto);
+}
+
+strong {
+  color: var(--cor-ouro);
+}
+
+/* ---------- Botões ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cor-destaque);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(230, 57, 70, 0.35);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+  background: var(--cor-destaque-escuro);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible,
+.busca-input:focus-visible {
+  outline: 3px solid var(--cor-ouro);
+  outline-offset: 2px;
+}
+
+/* ---------- Busca ---------- */
 .busca-container {
   position: relative;
-  width: 300px;
-  border: solid 1px black;
+  width: min(100%, 420px);
+  text-align: left;
 }
 
 .busca-input {
   width: 100%;
-  padding: 10px;
-  font-size: 16px;
-  border: 2px solid #7a1f1f;
-  border-radius: 6px;
-  box-sizing: border-box;
+  padding: 14px 18px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-borda);
+  border-radius: 999px;
+  box-shadow: var(--sombra);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.15s;
+}
+
+.busca-input::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+.busca-input:focus {
+  border-color: var(--cor-destaque);
 }
 
 .busca-lista {
@@ -41,88 +105,150 @@ h1, h2{
   left: 0;
   width: 100%;
   list-style: none;
-  margin: 4px 0 0 0;
-  padding: 0;
+  margin: 8px 0 0;
+  padding: 6px;
   max-height: 300px;
   overflow-y: auto;
-  border: 2px solid #7a1f1f;
-  border-radius: 6px;
-  background-color: #e8dcc4;
+  background: #1b1e2b;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
   z-index: 10;
 }
 
 .busca-item {
-  padding: 8px 12px;
-  border-bottom: 1px solid #7a1f1f;
+  padding: 10px 14px;
+  border-radius: 8px;
   cursor: pointer;
-}
-
-.busca-item:last-child {
-  border-bottom: none;
+  transition: background 0.12s;
 }
 
 .busca-item:hover {
-  background-color: #d8c8a8;
-}
-
-
-.chute {
-    display: flex;
-    gap: 20px;
-    max-width: 100%;
-    overflow-x: auto;
-    margin: 20px;
-}
-
-.chute li{
-    list-style-type: none;
-    width: 130px;
-    height: 130px;
-    display: flex;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-}
-
-.acerto{
-    background-color: greenyellow;
-}
-
-.erro{
-    background-color: red;
+  background: rgba(230, 57, 70, 0.22);
 }
 
 .busca-sem-resultado {
-  margin: 8px 0 0 0;
-  color: #7a1f1f;
-  font-size: 14px;
+  margin-top: 8px;
+  padding-left: 18px;
+  color: var(--cor-ouro);
+  font-size: 0.9rem;
 }
 
+/* ---------- Como jogar ---------- */
 .como-jogar {
-  background-color: #e8dcc4;
-  border: 2px solid #7a1f1f;
-  border-radius: 6px;
-  padding: 12px 16px;
-  max-width: 360px;
+  width: min(100%, 400px);
+  padding: 20px 22px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  backdrop-filter: blur(6px);
+  text-align: left;
+}
+
+.como-jogar h3 {
+  margin-bottom: 8px;
+  color: var(--cor-ouro);
+}
+
+.como-jogar p {
+  margin-bottom: 6px;
+  color: var(--cor-texto-suave);
 }
 
 .como-jogar ul {
   list-style: none;
+  margin: 10px 0 16px;
   padding: 0;
-  text-align: left;
+  display: grid;
+  gap: 8px;
 }
 
 .legenda {
   display: inline-block;
   width: 16px;
   height: 16px;
-  margin-right: 6px;
+  margin-right: 8px;
   vertical-align: middle;
+  border-radius: 4px;
+}
+
+/* ---------- Tabela de chutes ---------- */
+.chute {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 860px);
+  margin: 0;
+  padding: 0;
+}
+
+.chute li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 84px;
+  padding: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  text-align: center;
+  overflow-wrap: break-word;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  animation: aparece 0.35s ease both;
+}
+
+.cabecalho {
+  padding: 10px 0;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
 }
 
 .cabecalho span {
-    width: 130px;
-    text-align: center;
-    color: aliceblue;
-    font-weight: bold;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-ouro);
+}
+
+.acerto {
+  background-color: var(--cor-acerto);
+}
+
+.erro {
+  background-color: var(--cor-erro);
+}
+
+@keyframes aparece {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 600px) {
+  #root {
+    padding-top: 28px;
+  }
+
+  .chute {
+    gap: 4px;
+  }
+
+  .chute li {
+    min-height: 64px;
+    padding: 2px;
+    font-size: 0.58rem;
+  }
+
+  .cabecalho span {
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+  }
 }
