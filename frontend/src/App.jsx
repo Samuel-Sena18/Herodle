@@ -5,6 +5,7 @@ import ListaChute from './components/ListaChute'
 import Vitoria from './components/Vitoria'
 import ComoJogar from './components/ComoJogar'
 import Derrota from './components/Derrota'
+import { carregarProgresso, salvarProgresso } from './utils/progresso'
 
 const MAX_TENTATIVAS = 6
 const ATRASO_BUSCA = 300
@@ -26,13 +27,18 @@ function App() {
   }
 
   function tentativa(personagem) {
-    setListaIdChute([...listaIdChute, personagem.id])
+    const novaLista = [...listaIdChute, personagem.id]
+    setListaIdChute(novaLista)
+    salvarProgresso(idHeroiHoje, novaLista)
   }
 
   useEffect(() => {
     fetch(API + "/heroi_hoje")
       .then(response => response.json())
-      .then(data => setIdHeroiHoje(data.id))
+      .then(data => {
+        setIdHeroiHoje(data.id)
+        setListaIdChute(carregarProgresso(data.id))
+      })
       .catch(() => setErroCarregamento(true))
 
     fetch(API)
